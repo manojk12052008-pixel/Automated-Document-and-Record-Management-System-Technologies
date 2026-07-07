@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Automated Document and Record Management System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>📁 Automated Document &amp; Record Management System</h1>
+    <p>Upload, organize, search, and retrieve records — all in one place.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Upload Form -->
+    <section class="card">
+      <h2>Add New Document</h2>
+      <form id="uploadForm">
+        <div class="form-row">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" placeholder="e.g. Employee Contract" required />
+        </div>
+
+        <div class="form-row">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Legal">Legal</option>
+            <option value="Finance">Finance</option>
+            <option value="HR">HR</option>
+            <option value="Academic">Academic</option>
+            <option value="Personal">Personal</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Short notes about this record..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="file">File</label>
+          <input type="file" id="file" name="file" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Upload Document</button>
+        <span id="uploadStatus" class="status-msg"></span>
+      </form>
+    </section>
+
+    <!-- Search / Filter -->
+    <section class="card">
+      <h2>Search Records</h2>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search by title or description..." />
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="Legal">Legal</option>
+          <option value="Finance">Finance</option>
+          <option value="HR">HR</option>
+          <option value="Academic">Academic</option>
+          <option value="Personal">Personal</option>
+          <option value="Other">Other</option>
+        </select>
+        <button id="searchBtn" class="btn-secondary">Search</button>
+        <button id="clearBtn" class="btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- Records Table -->
+    <section class="card">
+      <h2>Document Records</h2>
+      <table id="recordsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>File</th>
+            <th>Uploaded At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody">
+          <!-- Rows injected by JS -->
+        </tbody>
+      </table>
+      <p id="emptyMsg" class="empty-msg" style="display:none;">No documents found.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Mini Project • Automated Document and Record Management System • Flask + SQLite backend</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
